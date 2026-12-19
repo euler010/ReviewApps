@@ -2015,7 +2015,7 @@
                     drawArrow(originX, originY, originX + rScreenDx, originY + rScreenDy, '#dc2626', 4, 'R');
                     ctx.shadowBlur = 0;
 
-                    drawAngleArc(originX, originY, toRad(state.resultant.angleCCW), 32, '#dc2626');
+                    drawResultantArc(originX, originY, '#dc2626');
                 }
             } else {
                 if (isHeadToTail) {
@@ -2033,7 +2033,7 @@
                     drawArrow(originX, originY, originX + rScreenDx, originY + rScreenDy, '#dc2626', 4, 'R');
                     ctx.shadowBlur = 0;
 
-                    drawAngleArc(originX, originY, toRad(state.resultant.angleCCW), 32, '#dc2626');
+                    drawResultantArc(originX, originY, '#dc2626');
                 }
             }
         }
@@ -2085,6 +2085,27 @@
                 ctx.fillText(label, midX + normalX, midY + normalY + 0.5);
                 ctx.restore();
             }
+        }
+
+        // Dotted angle marker for R. Polar questions: the angle CCW from +x.
+        // Cardinal questions: the bearing angle, from the East or West axis to R
+        // (the same acute angle as the answer, e.g. the 20° in "20° S of W").
+        function drawResultantArc(ox, oy, color) {
+            const theta = state.resultant.angleCCW;
+            if (!['q2'].includes(state.question)) {
+                drawAngleArc(ox, oy, toRad(theta), 32, color);
+                return;
+            }
+            const refDeg = state.resultant.cardinalPrimary.ref.endsWith('E') ? 0 : 180;
+            const delta = ((theta - refDeg + 540) % 360) - 180; // signed sweep, -180..180
+            ctx.save();
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 1.5;
+            ctx.setLineDash([2, 2]);
+            ctx.beginPath();
+            ctx.arc(ox, oy, 32, -toRad(refDeg), -toRad(refDeg + delta), delta > 0);
+            ctx.stroke();
+            ctx.restore();
         }
 
         function drawAngleArc(ox, oy, targetRadCCW, radius, color) {
