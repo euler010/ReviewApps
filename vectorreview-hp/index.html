@@ -19,6 +19,29 @@
         #problemTitle {
             font-size: 16px;
         }
+        /* Button colors (option D): light-blue outline in the dark title bar, deep navy on the page */
+        .btn-bar {
+            background-color: transparent;
+            color: #dbe6f5;
+            border: 1px solid #9cb4d4;
+        }
+        .btn-bar:hover {
+            background-color: rgba(156, 180, 212, 0.15);
+            color: #ffffff;
+        }
+        .btn-bar:active {
+            background-color: rgba(156, 180, 212, 0.28);
+        }
+        .btn-navy {
+            background-color: #1e3a8a;
+            color: #ffffff;
+        }
+        .btn-navy:hover {
+            background-color: #1e40af;
+        }
+        .btn-navy:active {
+            background-color: #172554;
+        }
         /* Numbers: Inter with fixed-width (tabular) digits so values and equations line up */
         .font-num {
             font-variant-numeric: tabular-nums;
@@ -438,13 +461,13 @@
                     <span class="text-slate-300">Streak: <strong id="streakDisplay" class="text-amber-400 font-num font-bold">0</strong> <i class="fa-solid fa-fire text-amber-400 text-xs"></i></span>
                 </div>
 
-                <button id="menuNavBtn" onclick="showMainMenu()" class="hidden bg-blue-700 hover:bg-blue-600 active:bg-blue-800 text-white text-xs font-semibold px-2.5 sm:px-3 py-1.5 rounded-lg transition-all shadow flex items-center gap-1.5 cursor-pointer">
+                <button id="menuNavBtn" onclick="showMainMenu()" class="hidden btn-bar text-xs font-semibold px-2.5 sm:px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer">
                     <i class="fa-solid fa-table-cells-large text-xs"></i>
                     <span class="hidden sm:inline">Return to Menu</span>
                     <span class="sm:hidden">Menu</span>
                 </button>
 
-                <button id="newProblemBtn" onclick="generateNewProblem()" class="hidden bg-blue-700 hover:bg-blue-600 active:bg-blue-800 text-white text-xs font-semibold px-2.5 sm:px-3 py-1.5 rounded-lg transition-all shadow flex items-center gap-1.5 cursor-pointer">
+                <button id="newProblemBtn" onclick="generateNewProblem()" class="hidden btn-bar text-xs font-semibold px-2.5 sm:px-3 py-1.5 rounded-lg transition-all flex items-center gap-1.5 cursor-pointer">
                     <i class="fa-solid fa-arrows-rotate text-xs"></i>
                     <span>New Problem</span>
                 </button>
@@ -712,7 +735,7 @@
                                 <button 
                                     type="submit" 
                                     id="submitBtn"
-                                    class="flex-1 sm:flex-none px-5 py-2.5 bg-blue-700 hover:bg-blue-800 active:bg-blue-900 text-white font-semibold rounded-xl transition shadow hover:shadow-blue-200 flex items-center justify-center gap-2 text-sm cursor-pointer"
+                                    class="flex-1 sm:flex-none px-5 py-2.5 btn-navy font-semibold rounded-xl transition shadow flex items-center justify-center gap-2 text-sm cursor-pointer"
                                 >
                                     <i class="fa-solid fa-circle-check"></i>
                                     <span>Check Answer</span>
@@ -771,7 +794,7 @@
                                     id="toggleHeadToTailBtn"
                                     onclick="toggleHeadToTailMode()" 
                                     title="Toggle between Head-to-Tail and Origin vector views"
-                                    class="px-3 py-1.5 bg-blue-700 hover:bg-blue-600 active:bg-blue-800 text-white shadow-md rounded-lg text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
+                                    class="px-3 py-1.5 btn-navy shadow-md rounded-lg text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
                                 >
                                     <i id="headToTailIcon" class="fa-solid fa-route text-white text-xs"></i>
                                     <span id="headToTailText">Head-to-Tail</span>
@@ -782,7 +805,7 @@
                                     type="button" 
                                     id="canvasViewVectorsBtn"
                                     onclick="toggleVectorsVisibility()" 
-                                    class="px-3 py-1.5 bg-blue-700 hover:bg-blue-600 active:bg-blue-800 text-white shadow-md rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer"
+                                    class="px-3 py-1.5 btn-navy shadow-md rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer"
                                     style="min-width: 8.25rem"
                                 >
                                     <i id="canvasViewVectorsIcon" class="fa-solid fa-eye text-white"></i>
@@ -1267,7 +1290,7 @@
 
             const btnCount2 = document.getElementById('btnCount2');
             const btnCount3 = document.getElementById('btnCount3');
-            const activeCountClass = "px-2.5 sm:px-3 py-1 text-xs font-semibold rounded-md bg-blue-700 text-white shadow-sm transition flex items-center gap-1.5 cursor-pointer";
+            const activeCountClass = "px-2.5 sm:px-3 py-1 text-xs font-semibold rounded-md btn-navy shadow-sm transition flex items-center gap-1.5 cursor-pointer";
             const inactiveCountClass = "px-2.5 sm:px-3 py-1 text-xs font-medium rounded-md text-slate-600 hover:text-slate-900 bg-transparent transition flex items-center gap-1.5 cursor-pointer";
 
             if (btnCount2 && btnCount3) {
