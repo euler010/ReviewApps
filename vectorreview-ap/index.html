@@ -192,7 +192,7 @@
         .border-b{border-bottom-width:1px}
         .border-t{border-top-width:1px}
         .border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}
-        .border-red-200{--tw-border-opacity:1;border-color:rgb(254 202 202 / var(--tw-border-opacity, 1))}
+        .border-green-200{--tw-border-opacity:1;border-color:rgb(187 247 208 / var(--tw-border-opacity, 1))}
         .border-blue-100{--tw-border-opacity:1;border-color:rgb(219 234 254 / var(--tw-border-opacity, 1))}
         .border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254 / var(--tw-border-opacity, 1))}
         .border-blue-900\/50{border-color:rgb(30 58 138 / 0.5)}
@@ -203,7 +203,7 @@
         .border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}
         .border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}
         .border-amber-100{--tw-border-opacity:1;border-color:rgb(254 243 199 / var(--tw-border-opacity, 1))}
-        .border-red-100{--tw-border-opacity:1;border-color:rgb(254 226 226 / var(--tw-border-opacity, 1))}
+        .border-green-100{--tw-border-opacity:1;border-color:rgb(220 252 231 / var(--tw-border-opacity, 1))}
         .border-amber-200\/80{border-color:rgb(253 230 138 / 0.8)}
         .border-amber-300{--tw-border-opacity:1;border-color:rgb(252 211 77 / var(--tw-border-opacity, 1))}
         .border-emerald-300{--tw-border-opacity:1;border-color:rgb(110 231 183 / var(--tw-border-opacity, 1))}
@@ -213,9 +213,9 @@
         .border-rose-500{--tw-border-opacity:1;border-color:rgb(244 63 94 / var(--tw-border-opacity, 1))}
         .bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}
         .bg-amber-50\/70{background-color:rgb(255 251 235 / 0.7)}
-        .bg-red-50\/70{background-color:rgb(254 242 242 / 0.7)}
+        .bg-green-50\/70{background-color:rgb(240 253 244 / 0.7)}
         .bg-amber-600{--tw-bg-opacity:1;background-color:rgb(217 119 6 / var(--tw-bg-opacity, 1))}
-        .bg-red-600{--tw-bg-opacity:1;background-color:rgb(220 38 38 / var(--tw-bg-opacity, 1))}
+        .bg-green-600{--tw-bg-opacity:1;background-color:rgb(22 163 74 / var(--tw-bg-opacity, 1))}
         .bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}
         .bg-blue-50\/60{background-color:rgb(239 246 255 / 0.6)}
         .bg-blue-50\/70{background-color:rgb(239 246 255 / 0.7)}
@@ -290,9 +290,10 @@
         .text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}
         .text-amber-500{--tw-text-opacity:1;color:rgb(245 158 11 / var(--tw-text-opacity, 1))}
         .text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}
-        .text-red-800{--tw-text-opacity:1;color:rgb(153 27 27 / var(--tw-text-opacity, 1))}
+        .text-green-800{--tw-text-opacity:1;color:rgb(22 101 52 / var(--tw-text-opacity, 1))}
         .text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}
-        .text-red-900{--tw-text-opacity:1;color:rgb(127 29 29 / var(--tw-text-opacity, 1))}
+        .text-green-900{--tw-text-opacity:1;color:rgb(20 83 45 / var(--tw-text-opacity, 1))}
+        .text-red-700{--tw-text-opacity:1;color:rgb(185 28 28 / var(--tw-text-opacity, 1))}
         .text-blue-200\/80{color:rgb(191 219 254 / 0.8)}
         .text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}
         .text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216 / var(--tw-text-opacity, 1))}
@@ -613,12 +614,12 @@
                             </div>
 
                             <!-- Vector B -->
-                            <div class="bg-red-50/70 border border-red-200 rounded-xl p-3 flex items-center space-x-3">
-                                <div class="w-8 h-8 rounded-lg bg-red-600 text-white flex items-center justify-center font-bold text-sm shadow-sm flex-shrink-0">
+                            <div class="bg-green-50/70 border border-green-200 rounded-xl p-3 flex items-center space-x-3">
+                                <div class="w-8 h-8 rounded-lg bg-green-600 text-white flex items-center justify-center font-bold text-sm shadow-sm flex-shrink-0">
                                     B
                                 </div>
                                 <div class="min-w-0">
-                                    <div class="text-xs text-red-900 font-semibold">Vector B</div>
+                                    <div class="text-xs text-green-900 font-semibold">Vector B</div>
                                     <div id="vecBString" class="text-sm font-num font-bold text-slate-900 break-words">--</div>
                                 </div>
                             </div>
@@ -810,25 +811,6 @@
                                     </button>
                                 </div>
                                 
-                                <!-- Legend Overlay -->
-                                <div id="canvasLegend" class="hidden absolute bottom-2.5 left-2.5 bg-white/90 backdrop-blur-sm border border-slate-200 shadow-sm rounded-lg p-2 text-[11px] text-slate-800 flex flex-col gap-1 z-10 pointer-events-none">
-                                    <div class="flex items-center gap-1.5">
-                                        <span class="w-3 h-1 bg-blue-700 inline-block rounded"></span>
-                                        <span class="font-semibold text-blue-900"><b>A</b> (Vector A)</span>
-                                    </div>
-                                    <div class="flex items-center gap-1.5">
-                                        <span class="w-3 h-1 bg-red-600 inline-block rounded"></span>
-                                        <span class="font-semibold text-red-900"><b>B</b> (Vector B)</span>
-                                    </div>
-                                    <div class="flex items-center gap-1.5 hidden" id="legendVecCRow">
-                                        <span class="w-3 h-1 bg-purple-700 inline-block rounded"></span>
-                                        <span class="font-semibold text-purple-900"><b>C</b> (Vector C)</span>
-                                    </div>
-                                    <div class="flex items-center gap-1.5" id="legendResultantRow">
-                                        <span class="w-3 h-1 bg-emerald-700 inline-block rounded"></span>
-                                        <span class="font-semibold text-emerald-900" id="legendResultantLabel"><b>R</b> = <b>A</b> + <b>B</b></span>
-                                    </div>
-                                </div>
 
                                 <!-- Canvas Quick Controls Overlay -->
                                 <div class="absolute top-2.5 right-2.5 flex flex-col gap-1 z-10">
@@ -1126,7 +1108,6 @@
         function setGraphicVisibility(visible) {
             state.isGraphicVisible = visible;
             const headToTailContainer = document.getElementById('headToTailContainer');
-            const legend = document.getElementById('canvasLegend');
 
             const canvasBtnText = document.getElementById('canvasViewVectorsText');
             const canvasBtnIcon = document.getElementById('canvasViewVectorsIcon');
@@ -1149,14 +1130,6 @@
                 } else {
                     headToTailContainer.classList.add('hidden');
                     headToTailContainer.classList.remove('flex');
-                }
-            }
-
-            if (legend) {
-                if (visible) {
-                    legend.classList.remove('hidden');
-                } else {
-                    legend.classList.add('hidden');
                 }
             }
 
@@ -1336,8 +1309,6 @@
 
             const vecCardsContainer = document.getElementById('vectorCardsContainer');
             const vecCCard = document.getElementById('vecCCard');
-            const legendVecCRow = document.getElementById('legendVecCRow');
-            const legendResultantLabel = document.getElementById('legendResultantLabel');
 
             if (q === 'q1') {
                 document.getElementById('problemBadge').innerText = 'Question 1';
@@ -1346,8 +1317,6 @@
 
                 vecCardsContainer.className = "grid grid-cols-1 sm:grid-cols-2 gap-3 my-3";
                 vecCCard.classList.add('hidden');
-                legendVecCRow.classList.add('hidden');
-                legendResultantLabel.innerHTML = '<b>R</b> = <b>A</b> + <b>B</b>';
 
                 document.getElementById('vecAString').innerText = `${state.vecA.mag.toFixed(1)} ${unit} @ ${state.vecA.angle.toFixed(1)}°`;
                 document.getElementById('vecBString').innerText = `${state.vecB.mag.toFixed(1)} ${unit} @ ${state.vecB.angle.toFixed(1)}°`;
@@ -1365,8 +1334,6 @@
 
                 vecCardsContainer.className = "grid grid-cols-1 sm:grid-cols-2 gap-3 my-3";
                 vecCCard.classList.add('hidden');
-                legendVecCRow.classList.add('hidden');
-                legendResultantLabel.innerHTML = '<b>R</b> = <b>A</b> + <b>B</b>';
 
                 document.getElementById('vecAString').innerText = `${state.vecA.mag.toFixed(1)} ${unit} @ ${state.vecA.angleVal.toFixed(1)}° ${state.vecA.cardinalRef}`;
                 document.getElementById('vecBString').innerText = `${state.vecB.mag.toFixed(1)} ${unit} @ ${state.vecB.angleVal.toFixed(1)}° ${state.vecB.cardinalRef}`;
@@ -1384,10 +1351,8 @@
 
                 vecCardsContainer.className = "grid grid-cols-1 gap-2.5 my-3";
                 vecCCard.classList.remove('hidden');
-                legendVecCRow.classList.remove('hidden');
 
                 const opStr = `<b>R</b> = <b>A</b> ${state.op1} <b>B</b> ${state.op2} <b>C</b>`;
-                legendResultantLabel.innerHTML = opStr;
 
                 const formatVecDisplay = (v) => {
                     if (v.isAxial) {
@@ -1417,8 +1382,6 @@
 
                 vecCardsContainer.className = "grid grid-cols-1 sm:grid-cols-2 gap-3 my-3";
                 vecCCard.classList.add('hidden');
-                legendVecCRow.classList.add('hidden');
-                legendResultantLabel.innerHTML = opStr;
 
                 document.getElementById('vecAString').innerText = `${state.vecA.mag.toFixed(1)} ${unit} @ ${state.vecA.angle.toFixed(1)}°`;
                 document.getElementById('vecBString').innerText = `${state.vecB.mag.toFixed(1)} ${unit} @ ${state.vecB.angle.toFixed(1)}°`;
@@ -1490,8 +1453,8 @@
                                 <div class="font-bold text-blue-800 mb-1">Vector A (${state.vecA.mag.toFixed(1)} ${unit}):</div>
                                 ${formatComponentResolution('A', state.vecA, ax, ay, unit, true)}
                             </div>
-                            <div class="p-2.5 bg-red-50/70 border border-red-100 rounded-lg">
-                                <div class="font-bold text-red-800 mb-1">Vector B (${state.vecB.mag.toFixed(1)} ${unit}):</div>
+                            <div class="p-2.5 bg-green-50/70 border border-green-100 rounded-lg">
+                                <div class="font-bold text-green-800 mb-1">Vector B (${state.vecB.mag.toFixed(1)} ${unit}):</div>
                                 ${formatComponentResolution('B', state.vecB, bx, by, unit, true)}
                             </div>
                             <div class="p-2.5 bg-purple-50/70 border border-purple-100 rounded-lg">
@@ -1526,8 +1489,8 @@
                                 <div class="font-bold text-blue-800 mb-1">Vector A (${state.vecA.mag.toFixed(1)} ${unit}):</div>
                                 ${formatComponentResolution('A', state.vecA, ax, ay, unit, false)}
                             </div>
-                            <div class="p-2.5 bg-red-50/70 border border-red-100 rounded-lg">
-                                <div class="font-bold text-red-800 mb-1">Vector B (${state.vecB.mag.toFixed(1)} ${unit}):</div>
+                            <div class="p-2.5 bg-green-50/70 border border-green-100 rounded-lg">
+                                <div class="font-bold text-green-800 mb-1">Vector B (${state.vecB.mag.toFixed(1)} ${unit}):</div>
                                 ${formatComponentResolution('B', state.vecB, bx, by, unit, false)}
                             </div>
                         </div>
@@ -1553,8 +1516,8 @@
                                 <div class="font-bold text-blue-800 mb-1">Vector A (${state.vecA.mag.toFixed(1)} ${unit}):</div>
                                 ${formatComponentResolution('A', state.vecA, ax, ay, unit, isCardinalQ)}
                             </div>
-                            <div class="p-2.5 bg-red-50/70 border border-red-100 rounded-lg">
-                                <div class="font-bold text-red-800 mb-1">Vector B (${state.vecB.mag.toFixed(1)} ${unit}):</div>
+                            <div class="p-2.5 bg-green-50/70 border border-green-100 rounded-lg">
+                                <div class="font-bold text-green-800 mb-1">Vector B (${state.vecB.mag.toFixed(1)} ${unit}):</div>
                                 ${formatComponentResolution('B', state.vecB, bx, by, unit, isCardinalQ)}
                             </div>
                         </div>
@@ -1577,7 +1540,7 @@
                     <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-1 font-num text-xs">
                         <div class="font-bold text-slate-800 text-sm">Step 3: Calculate Resultant Magnitude</div>
                         <div>|<b>R</b>| = √(R<sub>x</sub>² + R<sub>y</sub>²) = √[(${rx.toFixed(2)})² + (${ry.toFixed(2)})²]</div>
-                        <div class="text-emerald-700 font-bold text-sm">|<b>R</b>| = ${mag.toFixed(1)} ${unit}</div>
+                        <div class="text-red-700 font-bold text-sm">|<b>R</b>| = ${mag.toFixed(1)} ${unit}</div>
                     </div>
                     ${directionExplanation}
                 </div>
@@ -1951,6 +1914,88 @@
             drawVectors();
         }
 
+        // Every point the graph can draw for this problem, in physics units:
+        // each vector from the origin, each head-to-tail joint, and the tip of R.
+        // Both views are included, so switching views never changes the scale.
+        function getGraphPoints() {
+            const v = (vec, k = 1) => {
+                const r = toRad(vec.angle);
+                return [k * vec.mag * Math.cos(r), k * vec.mag * Math.sin(r)];
+            };
+            const add = (p, q, k = 1) => [p[0] + k * q[0], p[1] + k * q[1]];
+            const A = v(state.vecA), B = v(state.vecB);
+            if (state.question === 'q4') {
+                const cA = v(state.vecA, state.coeffA), cB = v(state.vecB, state.coeffB);
+                return [cA, cB, add(cA, cB, state.opQ4 === '+' ? 1 : -1)];
+            }
+            if (state.question === 'q3') {
+                const C = v(state.vecC);
+                const AB = add(A, B, state.op1 === '+' ? 1 : -1);
+                return [A, B, C, AB, add(AB, C, state.op2 === '+' ? 1 : -1)];
+            }
+            return [A, B, add(A, B)];
+        }
+
+        // Areas of the graph covered by the floating buttons, in canvas pixels (with padding for arrowheads)
+        function getOverlayZones() {
+            const cr = canvas.getBoundingClientRect();
+            const pad = 14;
+            return [...canvas.parentElement.children]
+                .filter(el => el !== canvas && getComputedStyle(el).position === 'absolute' && el.offsetParent !== null)
+                .map(el => {
+                    const r = el.getBoundingClientRect();
+                    return { l: r.left - cr.left - pad, r: r.right - cr.left + pad, t: r.top - cr.top - pad, b: r.bottom - cr.top + pad };
+                });
+        }
+
+        // Auto-fit: scale each problem so its drawing fills the graph but stays on screen.
+        // The origin stays centred; x and y are fitted separately to use the full square.
+        // Zoom (+/-) multiplies this fitted scale.
+        function computeGraphScale(width, height) {
+            let maxX = 1, maxY = 1;
+            for (const [x, y] of getGraphPoints()) {
+                maxX = Math.max(maxX, Math.abs(x));
+                maxY = Math.max(maxY, Math.abs(y));
+            }
+            const margin = 36; // room for arrowheads and labels
+            let fitScale = Math.max(Math.min((width / 2 - margin) / maxX, (height / 2 - margin) / maxY), 0.01);
+
+            // Keep every tip and joint out from under the overlay buttons (View/Hide Vectors, zoom).
+            // Shrink a little at a time only when something would land beneath one.
+            const zones = getOverlayZones();
+            const points = getGraphPoints();
+            const covered = sc => points.some(([x, y]) => {
+                const sx = width / 2 + x * sc, sy = height / 2 - y * sc;
+                return zones.some(z => sx > z.l && sx < z.r && sy > z.t && sy < z.b);
+            });
+            for (let k = 0; k < 40 && covered(fitScale); k++) fitScale *= 0.96;
+
+            const scale = fitScale * (state.zoomLevel || 1.0);
+            // Ring spacing: the smallest "nice" distance that leaves at least 34 px between rings
+            const niceSteps = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000];
+            const step = niceSteps.find(st => st * scale >= 34) || niceSteps[niceSteps.length - 1];
+            return { scale, step };
+        }
+
+        function drawRadialGrid(originX, originY, width, height, scale, step) {
+            ctx.strokeStyle = '#e2e8f0';
+            ctx.lineWidth = 1;
+            ctx.font = '500 10px Inter, sans-serif';
+            const farthest = Math.hypot(width / 2, height / 2);
+            for (let r = step; r * scale <= farthest; r += step) {
+                const screenR = r * scale;
+                ctx.beginPath();
+                ctx.arc(originX, originY, screenR, 0, 2 * Math.PI);
+                ctx.stroke();
+                // Ring label, skipped where it would run into the East/+x axis label
+                const text = `${r}${state.unit}`;
+                if (originX + screenR + 2 + ctx.measureText(text).width < width - 64) {
+                    ctx.fillStyle = '#64748b';
+                    ctx.fillText(text, originX + screenR + 2, originY - 3);
+                }
+            }
+        }
+
         function drawVectors() {
             const rect = canvas.getBoundingClientRect();
             const width = rect.width;
@@ -1964,41 +2009,8 @@
             const originX = width / 2;
             const originY = height / 2;
 
-            const maxCandidate = [state.vecA.mag, state.vecB.mag];
-            if (state.question === 'q3') {
-                maxCandidate.push(state.vecC.mag);
-                // FIX: in head-to-tail mode the tip of A ± B can be farther out than any single vector or R
-                const sB = state.op1 === '+' ? 1 : -1;
-                const abx = state.components.ax + sB * state.components.bx;
-                const aby = state.components.ay + sB * state.components.by;
-                maxCandidate.push(Math.sqrt(abx * abx + aby * aby));
-            }
-            if (state.question === 'q4') {
-                maxCandidate.push(state.coeffA * state.vecA.mag);
-                maxCandidate.push(state.coeffB * state.vecB.mag);
-            }
-            maxCandidate.push(state.resultant.mag || 100);
-            const maxMag = Math.max(...maxCandidate);
-
-            const availableRadius = Math.min(width, height) * 0.42;
-            const baseScale = availableRadius / (maxMag * 1.35 || 1);
-            const scale = baseScale * (state.zoomLevel || 1.0);
-
-            ctx.strokeStyle = '#e2e8f0';
-            ctx.lineWidth = 1;
-
-            const step = maxMag > 150 ? 50 : 25;
-            const maxScreenRadius = Math.max(width, height) * 0.75;
-            for (let r = step; r * scale <= maxScreenRadius; r += step) {
-                const screenR = r * scale;
-                ctx.beginPath();
-                ctx.arc(originX, originY, screenR, 0, 2 * Math.PI);
-                ctx.stroke();
-
-                ctx.fillStyle = '#64748b';
-                ctx.font = '500 10px Inter, sans-serif';
-                ctx.fillText(`${r}${state.unit}`, originX + screenR + 2, originY - 3);
-            }
+            const { scale, step } = computeGraphScale(width, height);
+            drawRadialGrid(originX, originY, width, height, scale, step);
 
             ctx.strokeStyle = '#94a3b8';
             ctx.lineWidth = 1.5;
@@ -2055,22 +2067,22 @@
 
                 if (isHeadToTail) {
                     drawArrow(originX, originY, originX + scaledADx, originY + scaledADy, '#1d4ed8', 3.5, labelA);
-                    drawArrow(originX + scaledADx, originY + scaledADy, originX + scaledADx + signB * scaledBDx, originY + scaledADy + signB * scaledBDy, '#dc2626', 3, signedLabelB);
+                    drawArrow(originX + scaledADx, originY + scaledADy, originX + scaledADx + signB * scaledBDx, originY + scaledADy + signB * scaledBDy, '#16a34a', 3, signedLabelB);
                 } else {
                     drawArrow(originX, originY, originX + scaledADx, originY + scaledADy, '#1d4ed8', 3.5, labelA);
-                    drawArrow(originX, originY, originX + scaledBDx, originY + scaledBDy, '#dc2626', 3, labelB);
+                    drawArrow(originX, originY, originX + scaledBDx, originY + scaledBDy, '#16a34a', 3, labelB);
                 }
 
                 if (state.showResultantOnCanvas) {
                     const rScreenDx = scaledADx + signB * scaledBDx;
                     const rScreenDy = scaledADy + signB * scaledBDy;
 
-                    ctx.shadowColor = 'rgba(4, 120, 87, 0.35)';
+                    ctx.shadowColor = 'rgba(220, 38, 38, 0.35)';
                     ctx.shadowBlur = 6;
-                    drawArrow(originX, originY, originX + rScreenDx, originY + rScreenDy, '#047857', 4, 'R');
+                    drawArrow(originX, originY, originX + rScreenDx, originY + rScreenDy, '#dc2626', 4, 'R');
                     ctx.shadowBlur = 0;
 
-                    drawAngleArc(originX, originY, toRad(state.resultant.angleCCW), 32, '#047857');
+                    drawAngleArc(originX, originY, toRad(state.resultant.angleCCW), 32, '#dc2626');
                 }
             } else if (state.question === 'q3') {
                 drawArrow(originX, originY, originX + aScreenDx, originY + aScreenDy, '#1d4ed8', 3.5, 'A');
@@ -2086,14 +2098,14 @@
                     const bTipX = originX + aScreenDx + signB * bScreenDx;
                     const bTipY = originY + aScreenDy + signB * bScreenDy;
                     const labelB = signB > 0 ? '+B' : '-B';
-                    drawArrow(originX + aScreenDx, originY + aScreenDy, bTipX, bTipY, '#dc2626', 3, labelB);
+                    drawArrow(originX + aScreenDx, originY + aScreenDy, bTipX, bTipY, '#16a34a', 3, labelB);
 
                     const cTipX = bTipX + signC * cScreenDx;
                     const cTipY = bTipY + signC * cScreenDy;
                     const labelC = signC > 0 ? '+C' : '-C';
                     drawArrow(bTipX, bTipY, cTipX, cTipY, '#7e22ce', 3, labelC);
                 } else {
-                    drawArrow(originX, originY, originX + bScreenDx, originY + bScreenDy, '#dc2626', 3, 'B');
+                    drawArrow(originX, originY, originX + bScreenDx, originY + bScreenDy, '#16a34a', 3, 'B');
                     drawArrow(originX, originY, originX + cScreenDx, originY + cScreenDy, '#7e22ce', 3, 'C');
                 }
 
@@ -2101,32 +2113,32 @@
                     const rScreenDx = aScreenDx + signB * bScreenDx + signC * cScreenDx;
                     const rScreenDy = aScreenDy + signB * bScreenDy + signC * cScreenDy;
 
-                    ctx.shadowColor = 'rgba(4, 120, 87, 0.35)';
+                    ctx.shadowColor = 'rgba(220, 38, 38, 0.35)';
                     ctx.shadowBlur = 6;
-                    drawArrow(originX, originY, originX + rScreenDx, originY + rScreenDy, '#047857', 4, 'R');
+                    drawArrow(originX, originY, originX + rScreenDx, originY + rScreenDy, '#dc2626', 4, 'R');
                     ctx.shadowBlur = 0;
 
-                    drawAngleArc(originX, originY, toRad(state.resultant.angleCCW), 32, '#047857');
+                    drawAngleArc(originX, originY, toRad(state.resultant.angleCCW), 32, '#dc2626');
                 }
             } else {
                 drawArrow(originX, originY, originX + aScreenDx, originY + aScreenDy, '#1d4ed8', 3.5, 'A');
 
                 if (isHeadToTail) {
-                    drawArrow(originX + aScreenDx, originY + aScreenDy, originX + aScreenDx + bScreenDx, originY + aScreenDy + bScreenDy, '#dc2626', 3, 'B');
+                    drawArrow(originX + aScreenDx, originY + aScreenDy, originX + aScreenDx + bScreenDx, originY + aScreenDy + bScreenDy, '#16a34a', 3, 'B');
                 } else {
-                    drawArrow(originX, originY, originX + bScreenDx, originY + bScreenDy, '#dc2626', 3, 'B');
+                    drawArrow(originX, originY, originX + bScreenDx, originY + bScreenDy, '#16a34a', 3, 'B');
                 }
 
                 if (state.showResultantOnCanvas) {
                     const rScreenDx = aScreenDx + bScreenDx;
                     const rScreenDy = aScreenDy + bScreenDy;
 
-                    ctx.shadowColor = 'rgba(4, 120, 87, 0.35)';
+                    ctx.shadowColor = 'rgba(220, 38, 38, 0.35)';
                     ctx.shadowBlur = 6;
-                    drawArrow(originX, originY, originX + rScreenDx, originY + rScreenDy, '#047857', 4, 'R');
+                    drawArrow(originX, originY, originX + rScreenDx, originY + rScreenDy, '#dc2626', 4, 'R');
                     ctx.shadowBlur = 0;
 
-                    drawAngleArc(originX, originY, toRad(state.resultant.angleCCW), 32, '#047857');
+                    drawAngleArc(originX, originY, toRad(state.resultant.angleCCW), 32, '#dc2626');
                 }
             }
         }
