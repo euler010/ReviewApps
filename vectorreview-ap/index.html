@@ -438,7 +438,7 @@
             <!-- Module Selection Grid -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <!-- Card 1 -->
-                <div onclick="startQuestion('q1')" class="group bg-white rounded-xl p-4 sm:p-5 border-2 border-slate-200 hover:border-blue-600 shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer flex flex-col justify-between">
+                <div onclick="startQuestion('q1')" tabindex="0" role="button" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); startQuestion('q1'); }" class="group bg-white rounded-xl p-4 sm:p-5 border-2 border-slate-200 hover:border-blue-600 shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-2.5">
                             <span class="px-2.5 py-0.5 rounded text-xs font-bold bg-blue-50 text-blue-800 border border-blue-200">
@@ -464,7 +464,7 @@
                 </div>
 
                 <!-- Card 2 -->
-                <div onclick="startQuestion('q2')" class="group bg-white rounded-xl p-4 sm:p-5 border-2 border-slate-200 hover:border-blue-600 shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer flex flex-col justify-between">
+                <div onclick="startQuestion('q2')" tabindex="0" role="button" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); startQuestion('q2'); }" class="group bg-white rounded-xl p-4 sm:p-5 border-2 border-slate-200 hover:border-blue-600 shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-2.5">
                             <span class="px-2.5 py-0.5 rounded text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">
@@ -490,7 +490,7 @@
                 </div>
 
                 <!-- Card 3 -->
-                <div onclick="startQuestion('q3')" class="group bg-white rounded-xl p-4 sm:p-5 border-2 border-slate-200 hover:border-blue-600 shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer flex flex-col justify-between">
+                <div onclick="startQuestion('q3')" tabindex="0" role="button" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); startQuestion('q3'); }" class="group bg-white rounded-xl p-4 sm:p-5 border-2 border-slate-200 hover:border-blue-600 shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-2.5">
                             <span class="px-2.5 py-0.5 rounded text-xs font-bold bg-slate-100 text-slate-800 border border-slate-300">
@@ -516,7 +516,7 @@
                 </div>
 
                 <!-- Card 4 -->
-                <div onclick="startQuestion('q4')" class="group bg-white rounded-xl p-4 sm:p-5 border-2 border-slate-200 hover:border-blue-600 shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer flex flex-col justify-between">
+                <div onclick="startQuestion('q4')" tabindex="0" role="button" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); startQuestion('q4'); }" class="group bg-white rounded-xl p-4 sm:p-5 border-2 border-slate-200 hover:border-blue-600 shadow-sm hover:shadow-md transition-all duration-200 cursor-pointer flex flex-col justify-between">
                     <div>
                         <div class="flex items-center justify-between mb-2.5">
                             <span class="px-2.5 py-0.5 rounded text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
@@ -804,7 +804,8 @@
                                         type="button" 
                                         id="canvasViewVectorsBtn"
                                         onclick="toggleVectorsGraphic()" 
-                                        class="px-3 py-1.5 bg-blue-700 hover:bg-blue-600 active:bg-blue-800 text-white shadow-md rounded-lg text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
+                                        class="px-3 py-1.5 bg-blue-700 hover:bg-blue-600 active:bg-blue-800 text-white shadow-md rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer"
+                                        style="min-width: 8.25rem"
                                     >
                                         <i id="canvasViewVectorsIcon" class="fa-solid fa-eye text-white"></i>
                                         <span id="canvasViewVectorsText">View Vectors</span>
@@ -913,6 +914,10 @@
         ];
 
         const toRad = deg => (deg * Math.PI) / 180;
+        const MIN_RESULTANT = 10; // smallest |R| a problem may have (m or km)
+        // FIX: smallest allowed angle error. 1% of a small angle (e.g. 1.45°) is less than the rounding
+        // error of a one-decimal answer, so correctly rounded answers were marked wrong.
+        const MIN_ANGLE_TOL = 0.1;
         const toDeg = rad => (rad * 180) / Math.PI;
 
         function normalizeAngle(deg) {
@@ -1100,6 +1105,12 @@
 
             // FIX: compute first so the blank grid is scaled for this problem, not the previous one
             computePhysicsSolution();
+            // FIX: re-pick the vectors when they nearly cancel. A tiny resultant (e.g. 0.4 m) makes
+            // ±1% smaller than rounding to one decimal, so correct answers were marked wrong.
+            if (state.resultant.mag < MIN_RESULTANT && (state.regenTries = (state.regenTries || 0) + 1) < 100) {
+                return generateRandomVectors();
+            }
+            state.regenTries = 0;
             setGraphicVisibility(false);
             updateUI();
             resetInputsAndFeedback();
@@ -1654,7 +1665,7 @@
                 let angleDiff = Math.abs(userAngle - targetAngle);
                 if (angleDiff > 180) angleDiff = 360 - angleDiff;
 
-                const angleTolerance = Math.max(0.05, targetAngle * 0.01);
+                const angleTolerance = Math.max(MIN_ANGLE_TOL, targetAngle * 0.01);
                 isAngleCorrect = angleDiff <= angleTolerance;
 
                 if (isAngleCorrect) {
@@ -1693,7 +1704,7 @@
                     cardinalSel.classList.remove('border-rose-500', 'bg-rose-50/70', 'border-slate-300', 'bg-slate-50');
                     cardinalSel.classList.add('border-emerald-500', 'bg-emerald-50/70');
 
-                    const angleTolerance = Math.max(0.05, matchedTarget * 0.01);
+                    const angleTolerance = Math.max(MIN_ANGLE_TOL, matchedTarget * 0.01);
                     const diff = Math.abs(userAngleRaw - matchedTarget);
                     isAngleCorrect = diff <= angleTolerance;
 
@@ -1706,8 +1717,8 @@
                     cardinalSel.classList.remove('border-emerald-500', 'bg-emerald-50/70', 'border-slate-300', 'bg-slate-50');
                     cardinalSel.classList.add('border-rose-500', 'bg-rose-50/70');
 
-                    const matchesNumericP = Math.abs(userAngleRaw - primary.angle) <= Math.max(0.05, primary.angle * 0.01);
-                    const matchesNumericS = Math.abs(userAngleRaw - secondary.angle) <= Math.max(0.05, secondary.angle * 0.01);
+                    const matchesNumericP = Math.abs(userAngleRaw - primary.angle) <= Math.max(MIN_ANGLE_TOL, primary.angle * 0.01);
+                    const matchesNumericS = Math.abs(userAngleRaw - secondary.angle) <= Math.max(MIN_ANGLE_TOL, secondary.angle * 0.01);
 
                     if (matchesNumericP || matchesNumericS) {
                         setFieldStatus(angleInput, dirBadge, dirMsg, 'correct', 'Angle Valid', `Angle is correct, but bearing <b>${selectedCardinal}</b> is in the wrong quadrant.`);
@@ -1895,8 +1906,8 @@
         function resizeCanvas() {
             const rect = canvas.getBoundingClientRect();
             const dpr = window.devicePixelRatio || 1;
-            canvas.width = rect.width * dpr;
-            canvas.height = rect.height * dpr;
+            canvas.width = Math.round(rect.width * dpr);
+            canvas.height = Math.round(rect.height * dpr);
             ctx.resetTransform();
             ctx.scale(dpr, dpr);
             drawVectors();
