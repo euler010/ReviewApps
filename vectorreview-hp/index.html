@@ -15,6 +15,15 @@
         body {
             font-family: 'Inter', sans-serif;
         }
+        /* Question title: 1 pt (≈1.33 px) smaller than before (was 18 px / 20 px) */
+        #problemTitle {
+            font-size: 16.667px;
+        }
+        @media (min-width: 640px) {
+            #problemTitle {
+                font-size: 18.667px;
+            }
+        }
         /* Numbers: Inter with fixed-width (tabular) digits so values and equations line up */
         .font-num {
             font-variant-numeric: tabular-nums;
@@ -45,19 +54,6 @@
             }
             .zoom-btn {
                 min-width: 44px;
-            }
-            /* Graph buttons sit in a strip above the graph instead of covering it */
-            div.graph-box {
-                aspect-ratio: auto;
-                padding-top: 60px;
-            }
-            div.zoom-controls {
-                flex-direction: row;
-            }
-            div.graph-box > canvas {
-                height: auto;
-                aspect-ratio: 1 / 1;
-                border-top: 1px solid #e2e8f0;
             }
         }
         /* Short landscape phones: let the header scroll away, and size the graph to fit the screen height */
@@ -194,15 +190,19 @@
         .grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}
         .flex-col{flex-direction:column}
         .flex-wrap{flex-wrap:wrap}
+        .flex-wrap-reverse{flex-wrap:wrap-reverse}
         .items-start{align-items:flex-start}
         .items-center{align-items:center}
         .justify-center{justify-content:center}
         .justify-between{justify-content:space-between}
+        .justify-end{justify-content:flex-end}
         .gap-1{gap:0.25rem}
         .gap-1\.5{gap:0.375rem}
         .gap-2{gap:0.5rem}
         .gap-2\.5{gap:0.625rem}
         .gap-3{gap:0.75rem}
+        .gap-x-3{-moz-column-gap:0.75rem;column-gap:0.75rem}
+        .gap-y-2{row-gap:0.5rem}
         .gap-4{gap:1rem}
         .gap-6{gap:1.5rem}
         .space-x-2 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.5rem * var(--tw-space-x-reverse));margin-left:calc(0.5rem * calc(1 - var(--tw-space-x-reverse)))}
@@ -561,40 +561,42 @@
                 <div class="lg:col-span-7 space-y-5">
                     
                     <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
-                        <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
-                            <span id="problemBadge" class="px-2.5 py-1 rounded-md text-xs font-bold bg-blue-50 text-blue-800 border border-blue-200">
+                        <!-- Question badge and title on one line -->
+                        <div class="flex items-center gap-3 mb-2">
+                            <span id="problemBadge" class="flex-shrink-0 px-2.5 py-1 rounded-md text-xs font-bold bg-blue-50 text-blue-800 border border-blue-200">
                                 Question 1
                             </span>
-                            <!-- Two / Three Vectors Selector Buttons -->
-                            <div class="inline-flex rounded-lg bg-slate-100 p-1 border border-slate-200 gap-1" role="group">
-                                <button 
-                                    type="button" 
-                                    id="btnCount2" 
-                                    onclick="setVectorCount(2)" 
-                                    class="px-2.5 sm:px-3 py-1 text-xs font-semibold rounded-md transition flex items-center gap-1.5 cursor-pointer"
-                                >
-                                    <i class="fa-solid fa-arrows-split-up-and-left text-[10px]"></i>
-                                    <span>Two Vectors</span>
-                                </button>
-                                <button 
-                                    type="button" 
-                                    id="btnCount3" 
-                                    onclick="setVectorCount(3)" 
-                                    class="px-2.5 sm:px-3 py-1 text-xs font-semibold rounded-md transition flex items-center gap-1.5 cursor-pointer"
-                                >
-                                    <i class="fa-solid fa-diagram-project text-[10px]"></i>
-                                    <span>Three Vectors</span>
-                                </button>
-                            </div>
-                        </div>
-
-                        <h2 id="problemTitle" class="text-lg sm:text-xl font-bold text-slate-900 mb-2">
+                            <h2 id="problemTitle" class="text-lg sm:text-xl font-bold text-slate-900">
                             Resultant Vector Addition (Polar)
-                        </h2>
+                            </h2>
+                        </div>
                         
-                        <p id="problemContextText" class="text-sm text-slate-600 mb-3">
-                            Consider the coplanar displacement vectors given below:
-                        </p>
+                        <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 mb-3">
+                            <p id="problemContextText" class="text-sm text-slate-600">
+                                Consider the coplanar displacement vectors given below:
+                            </p>
+                                <!-- Two / Three Vectors Selector Buttons -->
+                                <div class="inline-flex rounded-lg bg-slate-100 p-1 border border-slate-200 gap-1" role="group">
+                                    <button 
+                                        type="button" 
+                                        id="btnCount2" 
+                                        onclick="setVectorCount(2)" 
+                                        class="px-2.5 sm:px-3 py-1 text-xs font-semibold rounded-md transition flex items-center gap-1.5 cursor-pointer"
+                                    >
+                                        <i class="fa-solid fa-arrows-split-up-and-left text-[10px]"></i>
+                                        <span>Two Vectors</span>
+                                    </button>
+                                    <button 
+                                        type="button" 
+                                        id="btnCount3" 
+                                        onclick="setVectorCount(3)" 
+                                        class="px-2.5 sm:px-3 py-1 text-xs font-semibold rounded-md transition flex items-center gap-1.5 cursor-pointer"
+                                    >
+                                        <i class="fa-solid fa-diagram-project text-[10px]"></i>
+                                        <span>Three Vectors</span>
+                                    </button>
+                                </div>
+                        </div>
 
                         <!-- Vector Presentation Cards -->
                         <div id="vectorCardsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-3">
@@ -764,13 +766,10 @@
 
                 <div class="lg:col-span-5 space-y-4">
                     <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm sticky top-20">
-                        <div class="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
-                            <div class="flex items-center space-x-2">
-                                <i class="fa-solid fa-draw-polygon text-blue-700"></i>
-                                <h3 class="font-bold text-slate-900 text-sm sm:text-base">Vector Visualization</h3>
-                            </div>
-                            
-                            <!-- Header Action: Blue Head-to-Tail Button -->
+                        <!-- Graph controls, left to right: Head-to-Tail (once vectors are shown), View/Hide Vectors, zoom.
+                             Right-aligned, and View + zoom are kept together, so nothing shifts when Head-to-Tail appears.
+                             (On a narrow phone Head-to-Tail drops to its own line below them.) -->
+                        <div class="flex flex-wrap-reverse items-center justify-end gap-2 pb-3 border-b border-slate-100 mb-3">
                             <div id="headToTailContainer" class="hidden items-center">
                                 <button 
                                     type="button" 
@@ -783,31 +782,18 @@
                                     <span id="headToTailText">Head-to-Tail</span>
                                 </button>
                             </div>
-                        </div>
-
-                        <!-- Graphic Container (Always visible with grid; vectors hidden by default) -->
-                        <div id="vectorGraphicContent" class="space-y-3">
-                            <!-- Canvas Container -->
-                            <div class="graph-box relative w-full aspect-square bg-white rounded-xl overflow-hidden shadow-sm border-2 border-slate-200">
-                                <canvas id="vectorCanvas" class="w-full h-full block"></canvas>
-
-                                <!-- Grid Overlay "View Vectors" Button -->
-                                <div class="absolute top-2.5 left-2.5 z-10">
-                                    <button 
-                                        type="button" 
-                                        id="canvasViewVectorsBtn"
-                                        onclick="toggleVectorsVisibility()" 
-                                        class="px-3 py-1.5 bg-blue-700 hover:bg-blue-600 active:bg-blue-800 text-white shadow-md rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer"
-                                        style="min-width: 8.25rem"
-                                    >
-                                        <i id="canvasViewVectorsIcon" class="fa-solid fa-eye text-white"></i>
-                                        <span id="canvasViewVectorsText">View Vectors</span>
-                                    </button>
-                                </div>
-                                
-
-                                <!-- Canvas Quick Controls Overlay -->
-                                <div class="zoom-controls absolute top-2.5 right-2.5 flex flex-col gap-1 z-10">
+                            <div class="flex items-center gap-2">
+                                <button 
+                                    type="button" 
+                                    id="canvasViewVectorsBtn"
+                                    onclick="toggleVectorsVisibility()" 
+                                    class="px-3 py-1.5 bg-blue-700 hover:bg-blue-600 active:bg-blue-800 text-white shadow-md rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition cursor-pointer"
+                                    style="min-width: 8.25rem"
+                                >
+                                    <i id="canvasViewVectorsIcon" class="fa-solid fa-eye text-white"></i>
+                                    <span id="canvasViewVectorsText">View Vectors</span>
+                                </button>
+                                <div class="zoom-controls flex gap-1">
                                     <button 
                                         type="button" 
                                         onclick="zoomIn()" 
@@ -825,6 +811,14 @@
                                         <i class="fa-solid fa-minus text-[11px]"></i>
                                     </button>
                                 </div>
+                            </div>
+                        </div>
+
+                        <!-- Graphic Container (Always visible with grid; vectors hidden by default) -->
+                        <div id="vectorGraphicContent" class="space-y-3">
+                            <!-- Canvas Container -->
+                            <div class="graph-box relative w-full aspect-square bg-white rounded-xl overflow-hidden shadow-sm border-2 border-slate-200">
+                                <canvas id="vectorCanvas" class="w-full h-full block"></canvas>
                             </div>
                         </div>
                     </div>
