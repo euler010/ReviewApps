@@ -1274,6 +1274,25 @@
             };
         }
 
+        // Vector cards: magnitude on the first line, direction on the second
+        // (e.g. "51.9 m" / "@ 20.3° W of S", or "82.4 m" / "due South")
+        function setVectorText(id, text) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            const m = String(text).match(/^(.*?)\s+((?:@|due)\s.*)$/);
+            if (!m) {
+                el.textContent = text;
+                return;
+            }
+            const first = document.createElement('span');
+            first.className = 'block';
+            first.textContent = m[1];
+            const second = document.createElement('span');
+            second.className = 'block';
+            second.textContent = m[2];
+            el.replaceChildren(first, second);
+        }
+
         function updateUI() {
             const q = state.question;
             const unit = state.unit;
@@ -1327,10 +1346,10 @@
                 }
             };
 
-            document.getElementById('vecAString').innerText = formatVectorString(state.vecA);
-            document.getElementById('vecBString').innerText = formatVectorString(state.vecB);
+            setVectorText('vecAString', formatVectorString(state.vecA));
+            setVectorText('vecBString', formatVectorString(state.vecB));
             if (count === 3) {
-                document.getElementById('vecCString').innerText = formatVectorString(state.vecC);
+                setVectorText('vecCString', formatVectorString(state.vecC));
             }
 
             if (q === 'q1') {

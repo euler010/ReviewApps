@@ -1339,6 +1339,25 @@
             `;
         }
 
+        // Vector cards: magnitude on the first line, direction on the second
+        // (e.g. "51.9 m" / "@ 20.3° W of S", or "82.4 m" / "due South")
+        function setVectorText(id, text) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            const m = String(text).match(/^(.*?)\s+((?:@|due)\s.*)$/);
+            if (!m) {
+                el.textContent = text;
+                return;
+            }
+            const first = document.createElement('span');
+            first.className = 'block';
+            first.textContent = m[1];
+            const second = document.createElement('span');
+            second.className = 'block';
+            second.textContent = m[2];
+            el.replaceChildren(first, second);
+        }
+
         function updateUI() {
             const q = state.question;
             const unit = state.unit;
@@ -1369,8 +1388,8 @@
                 vecCardsContainer.className = "grid grid-cols-1 sm:grid-cols-2 gap-3 my-3";
                 vecCCard.classList.add('hidden');
 
-                document.getElementById('vecAString').innerText = `${state.vecA.mag.toFixed(1)} ${unit} @ ${state.vecA.angle.toFixed(1)}°`;
-                document.getElementById('vecBString').innerText = `${state.vecB.mag.toFixed(1)} ${unit} @ ${state.vecB.angle.toFixed(1)}°`;
+                setVectorText('vecAString', `${state.vecA.mag.toFixed(1)} ${unit} @ ${state.vecA.angle.toFixed(1)}°`);
+                setVectorText('vecBString', `${state.vecB.mag.toFixed(1)} ${unit} @ ${state.vecB.angle.toFixed(1)}°`);
                 
                 document.getElementById('operationQuestionTextA').innerHTML = `<strong>a.</strong> Find the resultant <b>R</b> = <b>A</b> + <b>B</b>.`;
                 document.getElementById('operationQuestionTextB').innerHTML = `<strong>b.</strong> Give your angle as a positive angle measured counterclockwise from the positive x-axis (0° ≤ θ &lt; 360°).`;
@@ -1386,8 +1405,8 @@
                 vecCardsContainer.className = "grid grid-cols-1 sm:grid-cols-2 gap-3 my-3";
                 vecCCard.classList.add('hidden');
 
-                document.getElementById('vecAString').innerText = `${state.vecA.mag.toFixed(1)} ${unit} @ ${state.vecA.angleVal.toFixed(1)}° ${state.vecA.cardinalRef}`;
-                document.getElementById('vecBString').innerText = `${state.vecB.mag.toFixed(1)} ${unit} @ ${state.vecB.angleVal.toFixed(1)}° ${state.vecB.cardinalRef}`;
+                setVectorText('vecAString', `${state.vecA.mag.toFixed(1)} ${unit} @ ${state.vecA.angleVal.toFixed(1)}° ${state.vecA.cardinalRef}`);
+                setVectorText('vecBString', `${state.vecB.mag.toFixed(1)} ${unit} @ ${state.vecB.angleVal.toFixed(1)}° ${state.vecB.cardinalRef}`);
                 
                 document.getElementById('operationQuestionTextA').innerHTML = `<strong>a.</strong> Find the resultant <b>R</b> = <b>A</b> + <b>B</b>.`;
                 document.getElementById('operationQuestionTextB').innerHTML = `<strong>b.</strong> Find the direction of <b>R</b>, given in terms of the cardinal directions (select reference bearing from dropdown).`;
@@ -1400,7 +1419,7 @@
                 document.getElementById('problemTitle').innerText = 'Vector Operations with 3 Vectors (Cardinal Directions)';
                 document.getElementById('problemContextText').innerText = 'Consider the three coplanar displacement vectors given below:';
 
-                vecCardsContainer.className = "grid grid-cols-1 gap-2.5 my-3";
+                vecCardsContainer.className = "grid grid-cols-1 sm:grid-cols-3 gap-3 my-3";
                 vecCCard.classList.remove('hidden');
 
                 const opStr = `<b>R</b> = <b>A</b> ${state.op1} <b>B</b> ${state.op2} <b>C</b>`;
@@ -1412,9 +1431,9 @@
                     return `${v.mag.toFixed(1)} ${unit} @ ${v.angleVal.toFixed(1)}° ${v.cardinalRef}`;
                 };
 
-                document.getElementById('vecAString').innerText = formatVecDisplay(state.vecA);
-                document.getElementById('vecBString').innerText = formatVecDisplay(state.vecB);
-                document.getElementById('vecCString').innerText = formatVecDisplay(state.vecC);
+                setVectorText('vecAString', formatVecDisplay(state.vecA));
+                setVectorText('vecBString', formatVecDisplay(state.vecB));
+                setVectorText('vecCString', formatVecDisplay(state.vecC));
 
                 document.getElementById('operationQuestionTextA').innerHTML = `<strong>a.</strong> Find the magnitude of ${opStr}.`;
                 document.getElementById('operationQuestionTextB').innerHTML = `<strong>b.</strong> Find the direction of <b>R</b>, given in terms of the cardinal directions (select reference bearing from dropdown).`;
@@ -1434,8 +1453,8 @@
                 vecCardsContainer.className = "grid grid-cols-1 sm:grid-cols-2 gap-3 my-3";
                 vecCCard.classList.add('hidden');
 
-                document.getElementById('vecAString').innerText = `${state.vecA.mag.toFixed(1)} ${unit} @ ${state.vecA.angle.toFixed(1)}°`;
-                document.getElementById('vecBString').innerText = `${state.vecB.mag.toFixed(1)} ${unit} @ ${state.vecB.angle.toFixed(1)}°`;
+                setVectorText('vecAString', `${state.vecA.mag.toFixed(1)} ${unit} @ ${state.vecA.angle.toFixed(1)}°`);
+                setVectorText('vecBString', `${state.vecB.mag.toFixed(1)} ${unit} @ ${state.vecB.angle.toFixed(1)}°`);
 
                 document.getElementById('operationQuestionTextA').innerHTML = `<strong>a.</strong> Find the magnitude of ${opStr}.`;
                 document.getElementById('operationQuestionTextB').innerHTML = `<strong>b.</strong> Give your angle as a positive angle measured counterclockwise from the positive x-axis (0° ≤ θ &lt; 360°).`;
