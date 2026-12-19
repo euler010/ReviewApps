@@ -19,20 +19,57 @@
         .font-num {
             font-variant-numeric: tabular-nums;
         }
-        /* Custom scrollbar */
+        /* Dark scroll bars (matching the dark header) */
+        html {
+            scrollbar-color: #475569 #0f172a;
+        }
         ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
+            width: 10px;
+            height: 10px;
         }
         ::-webkit-scrollbar-track {
-            background: #f1f5f9;
+            background: #0f172a;
         }
         ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 4px;
+            background: #475569;
+            border-radius: 5px;
+            border: 2px solid #0f172a;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #94a3b8;
+            background: #64748b;
+        }
+        /* Phones (narrow, or short landscape): every control at least 44 px for a fingertip */
+        @media (max-width: 760px), (max-height: 500px) and (orientation: landscape) {
+            button, select, input[type=number], summary {
+                min-height: 44px;
+            }
+            .zoom-btn {
+                min-width: 44px;
+            }
+            /* Graph buttons sit in a strip above the graph instead of covering it */
+            div.graph-box {
+                aspect-ratio: auto;
+                padding-top: 60px;
+            }
+            div.zoom-controls {
+                flex-direction: row;
+            }
+            div.graph-box > canvas {
+                height: auto;
+                aspect-ratio: 1 / 1;
+                border-top: 1px solid #e2e8f0;
+            }
+        }
+        /* Short landscape phones: let the header scroll away, and size the graph to fit the screen height */
+        @media (max-height: 500px) and (orientation: landscape) {
+            header.sticky {
+                position: static;
+            }
+            div.graph-box {
+                max-width: calc(100vh - 84px);
+                margin-left: auto;
+                margin-right: auto;
+            }
         }
         /* Remove up and down spinner arrows on number input fields */
         input[type=number]::-webkit-inner-spin-button,
@@ -795,7 +832,7 @@
                         <!-- Graphic Container (Always visible with grid; vectors hidden by default) -->
                         <div id="vectorGraphicContent" class="space-y-3">
                             <!-- Canvas Container -->
-                            <div class="relative w-full aspect-square bg-white rounded-xl overflow-hidden shadow-sm border-2 border-slate-200">
+                            <div class="graph-box relative w-full aspect-square bg-white rounded-xl overflow-hidden shadow-sm border-2 border-slate-200">
                                 <canvas id="vectorCanvas" class="w-full h-full block"></canvas>
 
                                 <!-- Grid Overlay "View Vectors" Button -->
@@ -814,12 +851,12 @@
                                 
 
                                 <!-- Canvas Quick Controls Overlay -->
-                                <div class="absolute top-2.5 right-2.5 flex flex-col gap-1 z-10">
+                                <div class="zoom-controls absolute top-2.5 right-2.5 flex flex-col gap-1 z-10">
                                     <button 
                                         type="button" 
                                         onclick="zoomIn()" 
                                         title="Zoom In" 
-                                        class="w-7 h-7 bg-white/95 hover:bg-slate-100 active:bg-slate-200 text-slate-700 rounded-lg border border-slate-200 shadow-sm flex items-center justify-center text-xs font-bold transition cursor-pointer"
+                                        class="zoom-btn w-7 h-7 bg-white/95 hover:bg-slate-100 active:bg-slate-200 text-slate-700 rounded-lg border border-slate-200 shadow-sm flex items-center justify-center text-xs font-bold transition cursor-pointer"
                                     >
                                         <i class="fa-solid fa-plus text-[11px]"></i>
                                     </button>
@@ -827,7 +864,7 @@
                                         type="button" 
                                         onclick="zoomOut()" 
                                         title="Zoom Out" 
-                                        class="w-7 h-7 bg-white/95 hover:bg-slate-100 active:bg-slate-200 text-slate-700 rounded-lg border border-slate-200 shadow-sm flex items-center justify-center text-xs font-bold transition cursor-pointer"
+                                        class="zoom-btn w-7 h-7 bg-white/95 hover:bg-slate-100 active:bg-slate-200 text-slate-700 rounded-lg border border-slate-200 shadow-sm flex items-center justify-center text-xs font-bold transition cursor-pointer"
                                     >
                                         <i class="fa-solid fa-minus text-[11px]"></i>
                                     </button>
@@ -1900,20 +1937,48 @@
             document.getElementById('solutionBtnText').innerText = "Show Solution";
         }
 
+        // ---- Screen scaling ----
+        // Large screens (SmartBoard, 4K): scale the whole page up in proportion to the window,
+        // using 1600 × 900 as the reference size. Never below 1, so laptops look exactly as before.
+        function applyScreenScale() {
+            const s = Math.max(1, Math.min(window.innerWidth / 1600, window.innerHeight / 900));
+            document.documentElement.style.zoom = s > 1.001 ? String(Number(s.toFixed(3))) : '';
+        }
+        applyScreenScale();
+
+        // The graph's exact layout size in CSS pixels (fractional, unaffected by page zoom)
+        function canvasLayoutSize() {
+            const cs = getComputedStyle(canvas);
+            return { w: parseFloat(cs.width) || canvas.offsetWidth, h: parseFloat(cs.height) || canvas.offsetHeight };
+        }
+
+        // The page zoom currently applied to the graph (1 on laptops)
+        function getCssZoom(el) {
+            if (typeof el.currentCSSZoom === 'number' && el.currentCSSZoom > 0) return el.currentCSSZoom;
+            return parseFloat(document.documentElement.style.zoom) || 1;
+        }
+
         const canvas = document.getElementById('vectorCanvas');
         const ctx = canvas.getContext('2d');
 
         function resizeCanvas() {
-            const rect = canvas.getBoundingClientRect();
-            const dpr = window.devicePixelRatio || 1;
-            canvas.width = Math.round(rect.width * dpr);
-            canvas.height = Math.round(rect.height * dpr);
-            ctx.resetTransform();
-            ctx.scale(dpr, dpr);
+            // Draw in layout pixels; render at device pixel ratio × page zoom so lines stay sharp
+            const { w, h } = canvasLayoutSize();
+            const k = (window.devicePixelRatio || 1) * getCssZoom(canvas);
+            canvas.width = Math.round(w * k);
+            canvas.height = Math.round(h * k);
+            ctx.setTransform(k, 0, 0, k, 0, 0);
             drawVectors();
         }
 
-        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('resize', () => {
+            applyScreenScale();
+            resizeCanvas();
+        });
+        window.addEventListener('orientationchange', () => setTimeout(() => {
+            applyScreenScale();
+            resizeCanvas();
+        }, 150));
 
         function zoomIn() {
             state.zoomLevel = Math.min((state.zoomLevel || 1.0) * 1.25, 3.5);
@@ -1950,12 +2015,15 @@
         // Areas of the graph covered by the floating buttons, in canvas pixels (with padding for arrowheads)
         function getOverlayZones() {
             const cr = canvas.getBoundingClientRect();
+            const z = cr.width / (canvasLayoutSize().w || 1) || 1; // screen px per layout px
             const pad = 14;
             return [...canvas.parentElement.children]
                 .filter(el => el !== canvas && getComputedStyle(el).position === 'absolute' && el.offsetParent !== null)
+                // only buttons that actually sit over the graph (on phones they sit in a strip above it)
+                .filter(el => { const r = el.getBoundingClientRect(); return r.bottom > cr.top && r.top < cr.bottom && r.right > cr.left && r.left < cr.right; })
                 .map(el => {
                     const r = el.getBoundingClientRect();
-                    return { l: r.left - cr.left - pad, r: r.right - cr.left + pad, t: r.top - cr.top - pad, b: r.bottom - cr.top + pad };
+                    return { l: (r.left - cr.left) / z - pad, r: (r.right - cr.left) / z + pad, t: (r.top - cr.top) / z - pad, b: (r.bottom - cr.top) / z + pad };
                 });
         }
 
@@ -2008,9 +2076,7 @@
         }
 
         function drawVectors() {
-            const rect = canvas.getBoundingClientRect();
-            const width = rect.width;
-            const height = rect.height;
+            const { w: width, h: height } = canvasLayoutSize();
 
             if (width === 0 || height === 0) return;
 
