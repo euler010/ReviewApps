@@ -1273,15 +1273,24 @@
                 ry: Number(ry.toFixed(2)),
                 cardinalPrimary: cardinalData.primary,
                 cardinalSecondary: cardinalData.secondary,
-                quadrantInfo: cardinalData.quadrant
+                quadrantInfo: cardinalData.quadrant,
+                // Full-precision values, used only to display the solution (to 3 decimal places)
+                exact: {
+                    mag: mag,
+                    rx: rx,
+                    ry: ry,
+                    angleCCW: angleDeg,
+                    primaryAngle: toDeg(Math.atan2(Math.abs(ry), Math.abs(rx))),
+                    secondaryAngle: 90 - toDeg(Math.atan2(Math.abs(ry), Math.abs(rx)))
+                }
             };
         }
 
         function formatComponentResolution(vecName, vec, compX, compY, unit, isCardinal) {
             if (vec.isAxial) {
                 const dir = vec.axialDirection;
-                let xExp = '0.00';
-                let yExp = '0.00';
+                let xExp = '0.000';
+                let yExp = '0.000';
                 if (dir === 'East') {
                     xExp = `+${vec.mag.toFixed(1)}`;
                     yExp = `0.00`;
@@ -1297,15 +1306,15 @@
                 }
                 return `
                     <div class="text-[11px] text-blue-700 font-semibold mb-0.5">Purely ${dir} (${dir === 'East' || dir === 'West' ? 'horizontal' : 'vertical'}):</div>
-                    <div>${vecName}<sub>x</sub> = ${xExp} = <strong>${compX.toFixed(2)} ${unit}</strong></div>
-                    <div>${vecName}<sub>y</sub> = ${yExp} = <strong>${compY.toFixed(2)} ${unit}</strong></div>
+                    <div>${vecName}<sub>x</sub> = ${xExp} = <strong>${f3(compX)} ${unit}</strong></div>
+                    <div>${vecName}<sub>y</sub> = ${yExp} = <strong>${f3(compY)} ${unit}</strong></div>
                 `;
             }
 
             if (!isCardinal) {
                 return `
-                    <div>${vecName}<sub>x</sub> = ${vec.mag.toFixed(1)} · cos(${vec.angle.toFixed(1)}°) = <strong>${compX.toFixed(2)} ${unit}</strong></div>
-                    <div>${vecName}<sub>y</sub> = ${vec.mag.toFixed(1)} · sin(${vec.angle.toFixed(1)}°) = <strong>${compY.toFixed(2)} ${unit}</strong></div>
+                    <div>${vecName}<sub>x</sub> = ${vec.mag.toFixed(1)} · cos(${vec.angle.toFixed(1)}°) = <strong>${f3(compX)} ${unit}</strong></div>
+                    <div>${vecName}<sub>y</sub> = ${vec.mag.toFixed(1)} · sin(${vec.angle.toFixed(1)}°) = <strong>${f3(compY)} ${unit}</strong></div>
                 `;
             }
 
@@ -1334,8 +1343,8 @@
             }
 
             return `
-                <div>${vecName}<sub>x</sub> = ${xSign}${mag} · ${xTrig}(${theta}°) = <strong>${compX.toFixed(2)} ${unit}</strong></div>
-                <div>${vecName}<sub>y</sub> = ${ySign}${mag} · ${yTrig}(${theta}°) = <strong>${compY.toFixed(2)} ${unit}</strong></div>
+                <div>${vecName}<sub>x</sub> = ${xSign}${mag} · ${xTrig}(${theta}°) = <strong>${f3(compX)} ${unit}</strong></div>
+                <div>${vecName}<sub>y</sub> = ${ySign}${mag} · ${yTrig}(${theta}°) = <strong>${f3(compY)} ${unit}</strong></div>
             `;
         }
 
@@ -1467,6 +1476,12 @@
             renderSolutionHtml();
         }
 
+        // Solution values: 3 decimal places, never "-0.000"
+        function f3(v) {
+            const t = Number(v).toFixed(3);
+            return t === '-0.000' ? '0.000' : t;
+        }
+
         function renderSolutionHtml() {
             const q = state.question;
             const unit = state.unit;
@@ -1476,19 +1491,20 @@
             const by = state.components.by;
             const cx = state.components.cx;
             const cy = state.components.cy;
-            const rx = state.resultant.rx;
-            const ry = state.resultant.ry;
-            const mag = state.resultant.mag;
+            const rx = state.resultant.exact.rx;
+            const ry = state.resultant.exact.ry;
+            const mag = state.resultant.exact.mag;
 
             let directionExplanation = '';
 
             if (q === 'q1' || q === 'q4') {
-                const angle = state.resultant.angleCCW;
+                let angle = state.resultant.exact.angleCCW;
+                if (Number(angle.toFixed(3)) >= 360) angle = 0;
                 directionExplanation = `
                     <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-1 font-num">
                         <div class="font-bold text-slate-800">Step 4: Determine Angle θ from +x-axis</div>
-                        <div class="text-xs text-slate-600">θ = atan2(R<sub>y</sub>, R<sub>x</sub>) = atan2(${ry.toFixed(2)}, ${rx.toFixed(2)})</div>
-                        <div class="text-xs text-blue-800 font-bold">θ = ${angle.toFixed(1)}° counterclockwise from +x</div>
+                        <div class="text-xs text-slate-600">θ = atan2(R<sub>y</sub>, R<sub>x</sub>) = atan2(${f3(ry)}, ${f3(rx)})</div>
+                        <div class="text-xs text-blue-800 font-bold">θ = ${f3(angle)}° counterclockwise from +x</div>
                     </div>
                 `;
             } else {
@@ -1499,11 +1515,11 @@
                 directionExplanation = `
                     <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-2 font-num">
                         <div class="font-bold text-slate-800">Step 4: Cardinal Direction Resolution</div>
-                        <div class="text-xs text-slate-600">Signs of components: R<sub>x</sub> = ${rx.toFixed(2)} (${rx >= 0 ? 'East' : 'West'}), R<sub>y</sub> = ${ry.toFixed(2)} (${ry >= 0 ? 'North' : 'South'}).</div>
+                        <div class="text-xs text-slate-600">Signs of components: R<sub>x</sub> = ${f3(rx)} (${rx >= 0 ? 'East' : 'West'}), R<sub>y</sub> = ${f3(ry)} (${ry >= 0 ? 'North' : 'South'}).</div>
                         <div class="text-xs text-slate-700">Location: <strong>${quad}</strong></div>
                         <div class="text-xs text-blue-800 font-semibold space-y-0.5">
-                            <div>Primary Bearing: <strong>${primary.angle.toFixed(1)}° ${primary.ref}</strong></div>
-                            <div>Equivalent Bearing: <strong>${secondary.angle.toFixed(1)}° ${secondary.ref}</strong></div>
+                            <div>Primary Bearing: <strong>${f3(state.resultant.exact.primaryAngle)}° ${primary.ref}</strong></div>
+                            <div>Equivalent Bearing: <strong>${f3(state.resultant.exact.secondaryAngle)}° ${secondary.ref}</strong></div>
                         </div>
                         <div class="text-[11px] text-slate-600 italic">Either valid cardinal notation is accepted.</div>
                     </div>
@@ -1538,8 +1554,8 @@
                 step2SumHtml = `
                     <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5 font-num text-xs">
                         <div class="font-bold text-slate-800 text-sm">Step 2: Combine Components (${opStr})</div>
-                        <div>R<sub>x</sub> = A<sub>x</sub> ${state.op1} B<sub>x</sub> ${state.op2} C<sub>x</sub> = ${ax.toFixed(2)} ${state.op1} (${bx.toFixed(2)}) ${state.op2} (${cx.toFixed(2)}) = <strong class="text-blue-800">${rx.toFixed(2)} ${unit}</strong></div>
-                        <div>R<sub>y</sub> = A<sub>y</sub> ${state.op1} B<sub>y</sub> ${state.op2} C<sub>y</sub> = ${ay.toFixed(2)} ${state.op1} (${by.toFixed(2)}) ${state.op2} (${cy.toFixed(2)}) = <strong class="text-blue-800">${ry.toFixed(2)} ${unit}</strong></div>
+                        <div>R<sub>x</sub> = A<sub>x</sub> ${state.op1} B<sub>x</sub> ${state.op2} C<sub>x</sub> = ${f3(ax)} ${state.op1} (${f3(bx)}) ${state.op2} (${f3(cx)}) = <strong class="text-blue-800">${f3(rx)} ${unit}</strong></div>
+                        <div>R<sub>y</sub> = A<sub>y</sub> ${state.op1} B<sub>y</sub> ${state.op2} C<sub>y</sub> = ${f3(ay)} ${state.op1} (${f3(by)}) ${state.op2} (${f3(cy)}) = <strong class="text-blue-800">${f3(ry)} ${unit}</strong></div>
                     </div>
                 `;
             } else if (q === 'q4') {
@@ -1570,10 +1586,10 @@
                 step2SumHtml = `
                     <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5 font-num text-xs">
                         <div class="font-bold text-slate-800 text-sm">Step 2: Multiply by Scalars and Combine (${opStr})</div>
-                        <div>${termA} components: (${state.coeffA} · ${ax.toFixed(2)}, ${state.coeffA} · ${ay.toFixed(2)}) = (${scaledAx.toFixed(2)}, ${scaledAy.toFixed(2)}) ${unit}</div>
-                        <div>${termB} components: (${state.coeffB} · ${bx.toFixed(2)}, ${state.coeffB} · ${by.toFixed(2)}) = (${scaledBx.toFixed(2)}, ${scaledBy.toFixed(2)}) ${unit}</div>
-                        <div class="pt-1">R<sub>x</sub> = ${state.coeffA}(A<sub>x</sub>) ${state.opQ4} ${state.coeffB}(B<sub>x</sub>) = ${scaledAx.toFixed(2)} ${state.opQ4} (${scaledBx.toFixed(2)}) = <strong class="text-blue-800">${rx.toFixed(2)} ${unit}</strong></div>
-                        <div>R<sub>y</sub> = ${state.coeffA}(A<sub>y</sub>) ${state.opQ4} ${state.coeffB}(B<sub>y</sub>) = ${scaledAy.toFixed(2)} ${state.opQ4} (${scaledBy.toFixed(2)}) = <strong class="text-blue-800">${ry.toFixed(2)} ${unit}</strong></div>
+                        <div>${termA} components: (${state.coeffA} · ${f3(ax)}, ${state.coeffA} · ${f3(ay)}) = (${f3(scaledAx)}, ${f3(scaledAy)}) ${unit}</div>
+                        <div>${termB} components: (${state.coeffB} · ${f3(bx)}, ${state.coeffB} · ${f3(by)}) = (${f3(scaledBx)}, ${f3(scaledBy)}) ${unit}</div>
+                        <div class="pt-1">R<sub>x</sub> = ${state.coeffA}(A<sub>x</sub>) ${state.opQ4} ${state.coeffB}(B<sub>x</sub>) = ${f3(scaledAx)} ${state.opQ4} (${f3(scaledBx)}) = <strong class="text-blue-800">${f3(rx)} ${unit}</strong></div>
+                        <div>R<sub>y</sub> = ${state.coeffA}(A<sub>y</sub>) ${state.opQ4} ${state.coeffB}(B<sub>y</sub>) = ${f3(scaledAy)} ${state.opQ4} (${f3(scaledBy)}) = <strong class="text-blue-800">${f3(ry)} ${unit}</strong></div>
                     </div>
                 `;
             } else {
@@ -1597,8 +1613,8 @@
                 step2SumHtml = `
                     <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5 font-num text-xs">
                         <div class="font-bold text-slate-800 text-sm">Step 2: Sum the Components (R = A + B)</div>
-                        <div>R<sub>x</sub> = A<sub>x</sub> + B<sub>x</sub> = ${ax.toFixed(2)} + (${bx.toFixed(2)}) = <strong class="text-blue-800">${rx.toFixed(2)} ${unit}</strong></div>
-                        <div>R<sub>y</sub> = A<sub>y</sub> + B<sub>y</sub> = ${ay.toFixed(2)} + (${by.toFixed(2)}) = <strong class="text-blue-800">${ry.toFixed(2)} ${unit}</strong></div>
+                        <div>R<sub>x</sub> = A<sub>x</sub> + B<sub>x</sub> = ${f3(ax)} + (${f3(bx)}) = <strong class="text-blue-800">${f3(rx)} ${unit}</strong></div>
+                        <div>R<sub>y</sub> = A<sub>y</sub> + B<sub>y</sub> = ${f3(ay)} + (${f3(by)}) = <strong class="text-blue-800">${f3(ry)} ${unit}</strong></div>
                     </div>
                 `;
             }
@@ -1609,8 +1625,8 @@
                     ${step2SumHtml}
                     <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-1 font-num text-xs">
                         <div class="font-bold text-slate-800 text-sm">Step 3: Calculate Resultant Magnitude</div>
-                        <div>|<b>R</b>| = √(R<sub>x</sub>² + R<sub>y</sub>²) = √[(${rx.toFixed(2)})² + (${ry.toFixed(2)})²]</div>
-                        <div class="text-red-700 font-bold text-sm">|<b>R</b>| = ${mag.toFixed(1)} ${unit}</div>
+                        <div>|<b>R</b>| = √(R<sub>x</sub>² + R<sub>y</sub>²) = √[(${f3(rx)})² + (${f3(ry)})²]</div>
+                        <div class="text-red-700 font-bold text-sm">|<b>R</b>| = ${f3(mag)} ${unit}</div>
                     </div>
                     ${directionExplanation}
                 </div>
