@@ -5880,9 +5880,7 @@ img,video{max-width:100%;height:auto}
         if (cfg.sectionSwitch) { mgPhysRestore(); mgPhysReady = true; renderStudentReviewApp(); return; }
         const s = mgPK.read("physics");
         if (s && (s.done > 0 || s.touched > 0)) {
-          mgPK.banner(mgPK.welcome(s.done, s.total || currentReviewApp.questions.length, "problems"),
-            () => { mgPhysRestore(); mgPhysReady = true; renderStudentReviewApp(); },
-            () => { mgPK.clear(); mgPhysReady = true; });
+          mgPhysRestore(); mgPhysReady = true; renderStudentReviewApp();
         } else mgPhysReady = true;
       } catch (e) { mgPK = null; }
     }
