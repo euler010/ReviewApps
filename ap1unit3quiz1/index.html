@@ -1179,7 +1179,7 @@ const DIAGRAM_DRAWERS = {
 
   
     return pqStyle(((v) => svg(200, grd(20, 420, 80) + carS(70, 80, A) + ar(110, 52, 150, 52, G) + tx(130, 42, "v", G, "middle", 13) + dim(70, 98, 200, 98, "d", 135, 116)
-      + grd(20, 420, 170) + carS(70, 170, R, "#fecaca") + ar(110, 142, 180, 142, G) + tx(150, 132, `${f(1 + v.p / 100, 2)}v`, G, "middle", 13) + dim(70, 188, 400, 188, "? &times; d", 235, 206).replace('y="206"', 'y="200"')
+      + grd(20, 420, 170) + carS(70, 170, R, "#fecaca") + ar(110, 142, 180, 142, G) + tx(188, 147, `${f(v.p, 0)}% faster`, G, "start", 13) + dim(70, 188, 330, 188, "? &times; d", 200, 206).replace('y="206"', 'y="200"')
       + lb(240, 30, "same brakes, same road")))(v));
   },
 "enSpringStore": function (v) {
