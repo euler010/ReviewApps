@@ -315,7 +315,7 @@ const DIAGRAM_DRAWERS = {
   const onS = (x0, y0, deg, s) => { const r = deg * Math.PI / 180; return [x0 + s * Math.cos(r), y0 - s * Math.sin(r)]; };
 
   
-    return pqStyle(((v) => svg(190, grd(20, 420, 150) + bx(70, 100, 70, 50, A, "#bfdbfe", `${f(v.m, 2)} kg`) + ar(146, 116, 216, 116, G) + tx(181, 104, `${f(v.v, 2)} m/s east`, G, "middle", 12)
+    return pqStyle(((v) => svg(190, grd(20, 420, 150) + bx(70, 100, 70, 50, A, "#bfdbfe", `${f(v.m, 2)} kg`) + ar(146, 116, 216, 116, G) + tx(150, 104, `${f(v.v, 2)} m/s east`, G, "start", 12)
       + ar(70, 136, 26, 136, R) + tx(48, 126, `${f(v.F, 2)} N`, R, "middle", 11) + ln(330, 100, 330, 150, S, 1.5, "5 4") + dim(105, 172, 330, 172, `${f(v.d, 2)} m`, 218, 168) + tx(330, 92, "speed = ?", K, "middle", 12)))(v));
   },
 "enTwoLengths": function (v) {
@@ -744,8 +744,8 @@ const DIAGRAM_DRAWERS = {
   const onS = (x0, y0, deg, s) => { const r = deg * Math.PI / 180; return [x0 + s * Math.cos(r), y0 - s * Math.sin(r)]; };
 
   
-    return pqStyle(((v) => { const th = v.th * Math.PI / 180, sx = 76, sy = 186, bx2 = sx + 200 * Math.cos(th), by = sy - 200 * Math.sin(th);
-      const skier = ln(40, 222, 92, 222, T, 3) + ln(62, 220, 58, 200, A, 3) + ln(58, 200, 56, 178, A, 3) + circ(52, 168, 7, "#fff", A, 2.5) + ln(56, 180, sx, sy, A, 3) + ln(57, 186, sx, sy, A, 3);
+    return pqStyle(((v) => { const th = v.th * Math.PI / 180, sx = 76, sy = 160, bx2 = sx + 200 * Math.cos(th), by = sy - 200 * Math.sin(th);
+      const shx = sx - 22 * Math.cos(th), shy = sy + 22 * Math.sin(th), hpx = shx - 8, hpy = shy + 20, skier = ln(34, 222, 90, 222, T, 3) + `<g fill="none" stroke="${A}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="${hpx + 6},220 ${hpx + 12},${(hpy + 220) / 2} ${hpx},${hpy}"/><polyline points="${hpx},${hpy} ${shx},${shy}"/><polyline points="${shx},${shy} ${sx},${sy}"/><polyline points="${shx + 1},${shy + 4} ${sx},${sy}"/></g>` + circ(shx - 4, shy - 10, 7, "#fff", A, 2.5);
       return svg(235, `<path d="M ${bx2 - 10} ${by - 18} L ${bx2 + 80} ${by - 18} Q ${bx2 + 110} ${by} ${bx2 + 80} ${by + 18} L ${bx2 - 10} ${by + 18} Z" fill="#f8fafc" stroke="${T}" stroke-width="2.5"/>`
       + ln(sx, sy, bx2 - 10, by, T, 2) + skier + ln(sx, sy, sx + 200, sy, S, 1.5, "5 4") + arc(sx, sy, 60, 0, v.th, P) + tx(sx + 66, sy - 8, `${f(v.th, 1)}&deg;`, P, "start", 12)
       + ar(sx + 220, sy + 24, sx + 290, sy + 24, G) + tx(sx + 255, sy + 42, `v = ${f(v.v, 2)} m/s`, G, "middle", 12) + lbs(20, 30, [`tension: ${f(v.T, 0)} N`, `for ${f(v.t, 2)} s`]) + tx(sx + 100 * Math.cos(th) - 10, sy - 100 * Math.sin(th) - 8, "rope", K, "end", 11)); })(v));
