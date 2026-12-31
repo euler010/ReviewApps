@@ -191,11 +191,11 @@ const DIAGRAM_DRAWERS = {
   const onS = (x0, y0, deg, s) => { const r = deg * Math.PI / 180; return [x0 + s * Math.cos(r), y0 - s * Math.sin(r)]; };
 
   
-    return pqStyle(((v) => { const X0 = 60, Y0 = 18, W = 340, H = 186, xmax = 8, ymax = Math.ceil((v.F + 10) / 10) * 10, px = (x) => X0 + x / xmax * W, py = (y) => Y0 + (ymax - y) / ymax * H; let g = "";
+    return pqStyle(((v) => { const X0 = 60, Y0 = 36, W = 340, H = 168, xmax = 8, ymax = Math.ceil((v.F + 10) / 10) * 10, px = (x) => X0 + x / xmax * W, py = (y) => Y0 + (ymax - y) / ymax * H; let g = "";
       for (let x = 1; x <= xmax; x++) g += ln(px(x), Y0, px(x), Y0 + H, "#e2e8f0", 1) + tx(px(x), Y0 + H + 14, x, K, "middle", 9.5);
       for (let y = 0; y <= ymax; y += 10) g += ln(X0, py(y), X0 + W, py(y), "#e2e8f0", 1) + tx(X0 - 6, py(y) + 4, y, K, "end", 9.5);
       return svg(235, g + ln(X0, Y0, X0, Y0 + H, T, 2) + ln(X0, Y0 + H, X0 + W, Y0 + H, T, 2) + `<polyline points="${[[0, 0], [v.x1, v.F], [v.x2, v.F], [7, 0]].map(p => px(p[0]).toFixed(1) + "," + py(p[1]).toFixed(1)).join(" ")}" fill="none" stroke="${A}" stroke-width="3"/>`
-        + tx(X0 + W, Y0 + H + 30, "position (m)", K, "end", 11) + tx(X0 + 6, Y0 + 10, "F cos &theta; (N)", K, "start", 11)); })(v));
+        + tx(X0 + W, Y0 + H + 30, "position (m)", K, "end", 11) + tx(X0 - 4, Y0 - 9, "F cos &theta; (N)", K, "start", 11)); })(v));
   },
 "enMoversCrate": function (v) {
   const S = "#64748b", A = "#2563eb", R = "#dc2626", T = "#0f172a", B = "#f8fafc", G = "#059669", O = "#d97706", P = "#7c3aed", K = "#475569";
