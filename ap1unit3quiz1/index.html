@@ -70,7 +70,7 @@ const DIAGRAM_DRAWERS = {
   const onS = (x0, y0, deg, s) => { const r = deg * Math.PI / 180; return [x0 + s * Math.cos(r), y0 - s * Math.sin(r)]; };
 
   
-    return pqStyle(((v) => svg(190, grd(20, 420, 150) + carS(150, 150, A) + ar(194, 126, 270, 126, G) + tx(232, 114, `${f(v.v, 0)} km/h`, G, "middle", 12.5) + `<rect x="352" y="104" width="8" height="46" fill="#cbd5e1" stroke="${T}" stroke-width="2"/>` + `<polygon points="336,86 356,72 376,86 356,100" fill="#fecaca" stroke="${R}" stroke-width="2.5"/>` + tx(356, 90, "STOP", R, "middle", 7)
+    return pqStyle(((v) => svg(190, grd(20, 420, 150) + carS(150, 150, A) + ar(194, 126, 270, 126, G) + tx(232, 114, `${f(v.v, 0)} km/h`, G, "middle", 12.5) + `<rect x="352" y="102" width="8" height="48" fill="#cbd5e1" stroke="${T}" stroke-width="2"/>` + `<polygon points="372.6,92.9 362.9,102.6 349.1,102.6 339.4,92.9 339.4,79.1 349.1,69.4 362.9,69.4 372.6,79.1" fill="#fecaca" stroke="${R}" stroke-width="2.5"/>` + tx(356, 89.5, "STOP", R, "middle", 7.5)
       + lb(20, 30, `car: ${f(v.m, 0)} kg`) + lb(20, 180, "work to stop it = ?")))(v));
   },
 "enBullets": function (v) {
