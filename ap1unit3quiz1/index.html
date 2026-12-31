@@ -2993,7 +2993,7 @@ const PHYSICS_QUESTIONS = [{"id": "WEP-15",
     body { font-family: 'Inter', sans-serif; }
     .mono { font-family: Inter, system-ui, sans-serif; }
     /* Review app answer cards: two across on wider screens, one across on narrow ones. */
-    .parts-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; align-items: start; }
+    html { scrollbar-gutter: stable; } .parts-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; align-items: start; }
     @media (min-width: 1000px) {
       .parts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .parts-grid > .part-wide { grid-column: span 2; }
